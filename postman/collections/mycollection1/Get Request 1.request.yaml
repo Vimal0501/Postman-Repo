@@ -1,0 +1,7 @@
+$kind: http-request
+name: Get Request
+url: https://reqres.in/api/test-suite/collections/users/records
+method: PUT
+auth:
+  type: noauth
+order: 2000

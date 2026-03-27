@@ -1,0 +1,27 @@
+$kind: http-request
+url: http://localhost:3000/students/LNbt8XahYU0
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"John Doe\",\r
+
+    \    \"age\": 17,\r
+
+    \    \"grade\": \"12th\",\r
+
+    \    \"subjects\": [\r
+
+    \        \"Math\",\r
+
+    \        \"Physics Wallah\",\r
+
+    \        \"English\"\r
+
+    \    ],\r
+
+    \    \"id\": \"4\"\r
+
+    }"
+order: 4000

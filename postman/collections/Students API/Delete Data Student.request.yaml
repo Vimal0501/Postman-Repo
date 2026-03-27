@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:3000/students/LNbt8XahYU0
+method: DELETE
+body:
+  type: text
+  content: ""
+order: 5000

@@ -1,0 +1,131 @@
+{
+  "info": {
+    "_postman_id": "9d0096fa-5b75-49f0-906e-ad6af79976f7",
+    "name": "Students API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53518522",
+    "_collection_link": "https://go.postman.co/collection/53518522-9d0096fa-5b75-49f0-906e-ad6af79976f7?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET API",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/students/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "students",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Students Data",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/students",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "students"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create New Request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"John Doe\",\r\n    \"age\": 18,\r\n    \"grade\": \"12th\",\r\n    \"subjects\": [\r\n        \"Math\",\r\n        \"Physics\",\r\n        \"English\"\r\n    ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/students",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "students"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update new request",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"John Doe\",\r\n    \"age\": 17,\r\n    \"grade\": \"12th\",\r\n    \"subjects\": [\r\n        \"Math\",\r\n        \"Physics Wallah\",\r\n        \"English\"\r\n    ],\r\n    \"id\": \"4\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/students/LNbt8XahYU0",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "students",
+            "LNbt8XahYU0"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Data Student",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "http://localhost:3000/students/LNbt8XahYU0",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "students",
+            "LNbt8XahYU0"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

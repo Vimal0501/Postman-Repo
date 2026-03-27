@@ -1,0 +1,25 @@
+$kind: http-request
+url: http://localhost:3000/students
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"John Doe\",\r
+
+    \    \"age\": 18,\r
+
+    \    \"grade\": \"12th\",\r
+
+    \    \"subjects\": [\r
+
+    \        \"Math\",\r
+
+    \        \"Physics\",\r
+
+    \        \"English\"\r
+
+    \    ]\r
+
+    }"
+order: 3000
