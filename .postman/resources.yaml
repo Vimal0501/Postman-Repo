@@ -12,3 +12,6 @@ cloudResources:
   collections:
     ..\postman\collections\mycollection1: 53518522-7784d212-73ba-43d5-abf5-6e5193f99b84
     ..\postman\collections\Students API: 53518522-9d0096fa-5b75-49f0-906e-ad6af79976f7
+    ..\postman\collections\Students API for Variables 2: 53518522-c5290728-8f0d-4ba4-8e2a-22005f8f26ca
+  environments:
+    ..\postman\environments\QA.environment.yaml: 53518522-2ddcbd2e-29e6-4138-af48-c8e576fa1866

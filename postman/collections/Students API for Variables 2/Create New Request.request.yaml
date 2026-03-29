@@ -1,0 +1,170 @@
+$kind: http-request
+url: http://localhost:3000/students
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"John Doe\",\r
+
+    \    \"age\": 18,\r
+
+    \    \"grade\": \"12th\",\r
+
+    \    \"subjects\": [\r
+
+    \        \"Math\",\r
+
+    \        \"Physics\",\r
+
+    \        \"English\"\r
+
+    \    ]\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\" ), () =>
+      {pm.response.to.have.status(200)};\r
+
+      pm.test(\"Cookies language is present\" ), () =>
+      {pm.expect(pm.cookies.has('language')).to.be.true};\r
+
+      pm.test(\"Response Time\" ), () =>
+      {pm.expect(pm.response.responseTime).to.be.below(100);};\r
+
+      \r
+
+      const jsonData = pm.response.json();\r
+
+      pm.test(\"Test data type of the response\", () => {\r
+
+      \    pm.expect(jsonData).to.be.an(\"array\");\r
+
+      \    jsonData.forEach((student) => {\r
+
+      \        pm.expect(student.id).to.be.a(\"string\");\r
+
+      \        pm.expect(student.name).to.be.a(\"string\");\r
+
+      \        pm.expect(student.age).to.be.a(\"number\");\r
+
+      \        pm.expect(student.subjects).to.be.an(\"array\");\r
+
+      \    });\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Test array Properties\", () => {\r
+
+      \    jsonData.forEach((student) => {\r
+
+      \        pm.expect(student.subjects).to.be.an(\"array\");\r
+
+      \        student.subjects.forEach((subject) => {\r
+
+      \            pm.expect(subject).to.be.a(\"string\");\r
+
+      \        });\r
+
+      \    });\r
+
+      });\r
+
+      \r
+
+      \r
+
+      \r
+
+      pm.test(\"Validate JSON fields in response\", () => {\r
+
+      \    pm.expect(jsonData).to.be.an(\"array\");\r
+
+      \    jsonData.forEach((student) => {\r
+
+      \        pm.expect(student).to.have.property(\"id\");\r
+
+      \        pm.expect(student).to.have.property(\"name\");\r
+
+      \        pm.expect(student).to.have.property(\"age\");\r
+
+      \        pm.expect(student).to.have.property(\"grade\");\r
+
+      \        pm.expect(student).to.have.property(\"subjects\");\r
+
+      \r
+
+      \        pm.expect(student.id).to.be.a(\"string\");\r
+
+      \        pm.expect(student.name).to.be.a(\"string\");\r
+
+      \        pm.expect(student.age).to.be.a(\"number\");\r
+
+      \        pm.expect(student.grade).to.be.a(\"string\");\r
+
+      \        pm.expect(student.subjects).to.be.an(\"array\");\r
+
+      \        student.subjects.forEach((subject) => {\r
+
+      \            pm.expect(subject).to.be.a(\"string\");\r
+
+      \        });\r
+
+      \    });\r
+
+      });\r
+
+      \r
+
+      \r
+
+      \r
+
+      \r
+
+      const schema = {\r
+
+      \    type: \"array\",\r
+
+      \    items: {\r
+
+      \        type: \"object\",\r
+
+      \        required: [\"id\", \"name\", \"age\", \"grade\", \"subjects\"],\r
+
+      \        properties: {\r
+
+      \            id: { type: \"string\" },\r
+
+      \            name: { type: \"string\" },\r
+
+      \            age: { type: \"number\" },\r
+
+      \            grade: { type: \"string\" },\r
+
+      \            subjects: {\r
+
+      \                type: \"array\",\r
+
+      \                items: { type: \"string\" }\r
+
+      \            }\r
+
+      \        }\r
+
+      \    }\r
+
+      };\r
+
+      \r
+
+      pm.test(\"Schema is valid\", () => {\r
+
+      \    pm.response.to.have.jsonSchema(schema);\r
+
+      });"
+    language: text/javascript
+order: 3000
