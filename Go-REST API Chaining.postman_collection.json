@@ -1,0 +1,173 @@
+{
+  "info": {
+    "_postman_id": "9ee490b9-54b9-45a9-8daf-fdf44d769fb8",
+    "name": "Go-REST API Chaining",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53518522",
+    "_collection_link": "https://go.postman.co/collection/53518522-9ee490b9-54b9-45a9-8daf-fdf44d769fb8?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create User",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "var random = Math.random().toString(36).substring(2);\r",
+              "\r",
+              "var username=\"jim\" + random; \r",
+              "var useremail=\"jim\" + random + \"@gmail.com\"; \r",
+              "\r",
+              "\r",
+              "// Environment Variables.\r",
+              "pm.environment.set(\"username_env\", username);\r",
+              "pm.environment.set(\"useremail_env\", useremail);\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "7e8e2f6db2ccbe5e37250408f04c0a24bf3ecd72566edf949c163d3984bd6ce0",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\"name\":\"{{username_env}}\",\r\n \"gender\":\"male\", \r\n \"email\":\"{{useremail_env}}\",\r\n \"status\":\"active\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users",
+          "protocol": "https",
+          "host": [
+            "gorest",
+            "co",
+            "in"
+          ],
+          "path": [
+            "public",
+            "v2",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get User Details",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "7e8e2f6db2ccbe5e37250408f04c0a24bf3ecd72566edf949c163d3984bd6ce0",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users/8416637",
+          "protocol": "https",
+          "host": [
+            "gorest",
+            "co",
+            "in"
+          ],
+          "path": [
+            "public",
+            "v2",
+            "users",
+            "8416637"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update User",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "7e8e2f6db2ccbe5e37250408f04c0a24bf3ecd72566edf949c163d3984bd6ce0",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users/7965787",
+          "protocol": "https",
+          "host": [
+            "gorest",
+            "co",
+            "in"
+          ],
+          "path": [
+            "public",
+            "v2",
+            "users",
+            "7965787"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "7e8e2f6db2ccbe5e37250408f04c0a24bf3ecd72566edf949c163d3984bd6ce0",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users/7965787",
+          "protocol": "https",
+          "host": [
+            "gorest",
+            "co",
+            "in"
+          ],
+          "path": [
+            "public",
+            "v2",
+            "users",
+            "7965787"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
