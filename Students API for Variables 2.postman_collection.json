@@ -96,7 +96,13 @@
             "exec": [
               "// Global Variables\r",
               "pm.globals.set(\"user_id\",\"1\");\r",
-              ""
+              "\r",
+              "\r",
+              "// Environment Variables\r",
+              "pm.environment.set(\"url_qa.2\", \"/students\");\r",
+              "\r",
+              "// Collection Variables\r",
+              "pm.collectionVariables.set(\"url_1\", \"http://localhost:3000/\");"
             ],
             "type": "text/javascript",
             "packages": {},
@@ -108,14 +114,11 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:3000/students/{{user_id}}",
-          "protocol": "http",
+          "raw": "{{url_1}}{{url_qa.2}}/{{user_id}}",
           "host": [
-            "localhost"
+            "{{url_1}}{{url_qa.2}}"
           ],
-          "port": "3000",
           "path": [
-            "students",
             "{{user_id}}"
           ]
         }
@@ -472,6 +475,12 @@
         }
       },
       "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "url_1",
+      "value": ""
     }
   ]
 }
