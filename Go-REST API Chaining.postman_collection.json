@@ -29,6 +29,19 @@
             "packages": {},
             "requests": {}
           }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData=JSON.parse(responseBody);\r",
+              "\r",
+              "pm.environment.set(\"id\",jsonData.id);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
         }
       ],
       "request": {
@@ -72,6 +85,21 @@
     },
     {
       "name": "Get User Details",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
       "request": {
         "auth": {
           "type": "bearer",
@@ -86,7 +114,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://gorest.co.in/public/v2/users/8416637",
+          "raw": "https://gorest.co.in/public/v2/users/{{id}}",
           "protocol": "https",
           "host": [
             "gorest",
@@ -97,7 +125,7 @@
             "public",
             "v2",
             "users",
-            "8416637"
+            "{{id}}"
           ]
         }
       },
