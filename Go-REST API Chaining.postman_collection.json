@@ -90,13 +90,28 @@
           "listen": "test",
           "script": {
             "exec": [
+              "// Validating JSON fields in response\r",
               "\r",
+              "pm.test(\"Values of JSON Fields\", function () { \r",
+              "var jsonData = pm.response.json();\r",
               "\r",
-              ""
+              "pm.expect(jsonData.id).to.eql(pm.environment.get(\"id\"));\r",
+              "pm.expect(jsonData.email).to.eql(pm.environment.get(\"useremail_env\"));\r",
+              "pm.expect(jsonData.name).to.eql(pm.environment.get(\"username_env\"));\r",
+              "\r",
+              "}\r",
+              ");"
             ],
             "type": "text/javascript",
             "packages": {},
             "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "packages": {},
+            "type": "text/javascript"
           }
         }
       ],
@@ -133,6 +148,27 @@
     },
     {
       "name": "Update User",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "var random = Math.random().toString(36).substring(2);\r",
+              "\r",
+              "var username=\"jim\" + random; \r",
+              "var useremail=\"jim\" + random + \"@gmail.com\"; \r",
+              "\r",
+              "\r",
+              "// Environment Variables.\r",
+              "pm.environment.set(\"username_env\", username);\r",
+              "pm.environment.set(\"useremail_env\", useremail);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
       "request": {
         "auth": {
           "type": "bearer",
@@ -146,8 +182,17 @@
         },
         "method": "PUT",
         "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\"name\" : {{username_env}},\r\n\"email\" : {{useremail_env}},\r\n\"status\" : \"active\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
-          "raw": "https://gorest.co.in/public/v2/users/7965787",
+          "raw": "https://gorest.co.in/public/v2/users/{{id}}",
           "protocol": "https",
           "host": [
             "gorest",
@@ -158,7 +203,7 @@
             "public",
             "v2",
             "users",
-            "7965787"
+            "{{id}}"
           ]
         }
       },
@@ -180,7 +225,7 @@
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "https://gorest.co.in/public/v2/users/7965787",
+          "raw": "https://gorest.co.in/public/v2/users/{{id}}}",
           "protocol": "https",
           "host": [
             "gorest",
@@ -191,7 +236,7 @@
             "public",
             "v2",
             "users",
-            "7965787"
+            "{{id}}}"
           ]
         }
       },
