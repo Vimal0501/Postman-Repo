@@ -1,0 +1,258 @@
+{
+  "info": {
+    "_postman_id": "b5478e17-f0d9-419e-81c9-4b284cfd2224",
+    "name": "PetsStore API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53518522",
+    "_collection_link": "https://go.postman.co/collection/53518522-b5478e17-f0d9-419e-81c9-4b284cfd2224?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "https://petstore.swagger.io/v2/user",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Minimal Pre-request Script for Dynamic Data\r",
+              "const id = String(Math.floor(Math.random() * 1000)).padStart(2, '0');\r",
+              "const username = `Ethan${Math.floor(Math.random() * 99)}`;\r",
+              "const firstName = ['James', 'John', 'Michael'][Math.floor(Math.random() * 3)];\r",
+              "const lastName = ['Bond', 'Smith', 'Johnson'][Math.floor(Math.random() * 3)];\r",
+              "const email = `${username.toLowerCase()}@xyz.com`;\r",
+              "const password = Math.random().toString(36).slice(2, 12);\r",
+              "const phone = Math.random().toString(36).slice(2, 11);\r",
+              "const userStatus = String(Math.floor(Math.random() * 3));\r",
+              "\r",
+              "pm.collectionVariables.set(\"id\", id);\r",
+              "pm.collectionVariables.set(\"username\", username);\r",
+              "pm.collectionVariables.set(\"firstName\", firstName);\r",
+              "pm.collectionVariables.set(\"lastName\", lastName);\r",
+              "pm.collectionVariables.set(\"email\", email);\r",
+              "pm.collectionVariables.set(\"password\", password);\r",
+              "pm.collectionVariables.set(\"phone\", phone);\r",
+              "pm.collectionVariables.set(\"userStatus\", userStatus);\r",
+              "\r",
+              "\r",
+              "console.log(\"ID:\", id);\r",
+              "console.log(\"Username:\", username);\r",
+              "console.log(\"First Name:\", firstName);\r",
+              "console.log(\"Last Name:\", lastName);\r",
+              "console.log(\"Email:\", email);\r",
+              "console.log(\"Password:\", password);\r",
+              "console.log(\"Phone:\", phone);\r",
+              "console.log(\"User Status:\", userStatus);\r",
+              "console.log(\"All Variables:\", {id, username, firstName, lastName, email, password, phone, userStatus});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "application/xml"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": \"{{id}}\",\r\n  \"username\": \"{{username}}\",\r\n  \"firstName\": \"{{firstName}}\",\r\n  \"lastName\": \"{{lastName}}\",\r\n  \"email\": \"{{email}}\",\r\n  \"password\": \"{{password}}\",\r\n  \"phone\": \"{{phone}}\",\r\n  \"userStatus\": \"{{userStatus}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/user",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "user"
+          ]
+        },
+        "description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://petstore.swagger.io/v2/user' \\\r\n  -H 'accept: application/xml' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"id\": \"01\",\r\n  \"username\": \"Ethan01\",\r\n  \"firstName\": \"James\",\r\n  \"lastName\": \"Bond\",\r\n  \"email\": \"jamesrte45@xyz.com\",\r\n  \"password\": \"string23\",\r\n  \"phone\": \"234565432\",\r\n  \"userStatus\": \"2\"\r\n}'"
+      },
+      "response": []
+    },
+    {
+      "name": "https://petstore.swagger.io/v2/user/Ethan01",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "accept",
+            "value": "application/xml"
+          }
+        ],
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/user/{{username}}",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "user",
+            "{{username}}"
+          ]
+        },
+        "description": "Generated from cURL: curl -X 'GET' \\\r\n  'https://petstore.swagger.io/v2/user/Ethan01' \\\r\n  -H 'accept: application/xml'"
+      },
+      "response": []
+    },
+    {
+      "name": "https://petstore.swagger.io/v2/user/Ethan01",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Pre-request Script for PUT Request - Update Email & Phone\r",
+              "const username = pm.collectionVariables.get(\"username\") || `Ethan${Math.floor(Math.random() * 99)}`;\r",
+              "const email = `${username.toLowerCase()}${Math.floor(Math.random() * 999)}@xyz.com`;\r",
+              "const phone = Math.floor(Math.random() * 900000000 + 100000000).toString();\r",
+              "\r",
+              "// Update collection variables\r",
+              "pm.collectionVariables.set(\"username\", username);\r",
+              "pm.collectionVariables.set(\"email\", email);\r",
+              "pm.collectionVariables.set(\"phone\", phone);\r",
+              "\r",
+              "// Console logs\r",
+              "console.log(\"Username:\", username);\r",
+              "console.log(\"Email:\", email);\r",
+              "console.log(\"Phone:\", phone);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "accept",
+            "value": "application/xml"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": \"{{id}}\",\r\n  \"username\": \"{{username}}\",\r\n  \"firstName\": \"{{firstName}}\",\r\n  \"lastName\": \"{{lastName}}\",\r\n  \"email\": \"{{email}}\",\r\n  \"password\": \"{{password}}\",\r\n  \"phone\": \"{{phone}}\",\r\n  \"userStatus\": \"{{userStatus}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/user/{{username}}",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "user",
+            "{{username}}"
+          ]
+        },
+        "description": "Generated from cURL: curl -X 'PUT' \\\r\n  'https://petstore.swagger.io/v2/user/Ethan01' \\\r\n  -H 'accept: application/xml' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"id\": 0,\r\n  \"username\": \"string\",\r\n  \"firstName\": \"string\",\r\n  \"lastName\": \"string\",\r\n  \"email\": \"string\",\r\n  \"password\": \"string\",\r\n  \"phone\": \"string\",\r\n  \"userStatus\": 0\r\n}'"
+      },
+      "response": []
+    },
+    {
+      "name": "https://petstore.swagger.io/v2/user/Ethan01",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "accept",
+            "value": "application/xml"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/user/{{username}}",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "user",
+            "{{username}}"
+          ]
+        },
+        "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'https://petstore.swagger.io/v2/user/Ethan01' \\\r\n  -H 'accept: application/xml'"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "id",
+      "value": ""
+    },
+    {
+      "key": "username",
+      "value": ""
+    },
+    {
+      "key": "firstName",
+      "value": ""
+    },
+    {
+      "key": "lastName",
+      "value": ""
+    },
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "phone",
+      "value": ""
+    },
+    {
+      "key": "userStatus",
+      "value": ""
+    }
+  ]
+}
